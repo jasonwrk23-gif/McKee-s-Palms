@@ -111,13 +111,27 @@
 </section>
 
 <section data-page="plan" class="planner on-cloth" id="page-plan">
-  <div class="wrap plan-grid">
+  <div class="wrap plan-grid" id="planGrid">
     <div class="plan-art"><canvas id="palmLight" role="img" aria-label="A palm tree made of points of light. More of it lights up with each answer."></canvas>
       <div class="home-view" id="homeView" hidden><canvas id="homeCanvas" role="img" tabindex="0"></canvas><canvas id="homeFlat" aria-hidden="true"></canvas><div id="homePins"></div>
         <div class="building"><div id="meterText"></div><div class="meter" id="meter" role="progressbar" aria-label="Building the 3D model" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
         <div class="zoom"><button type="button" data-zoom="1.3" aria-label="Zoom in">+</button><button type="button" data-zoom=".77" aria-label="Zoom out">&#8722;</button></div></div>
       <div class="dots" id="planDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
     <div class="plan-ask" id="planAsk"></div>
+  </div>
+  <div class="sim" id="simView" hidden>
+    <div class="sim-stage" id="simStage"><canvas id="simCanvas" role="img" tabindex="0"></canvas>
+      <div class="sim-top"><h2 id="simTitle" tabindex="-1">Choose a place</h2><div class="sim-row" id="simPlaces" role="group" aria-label="Kind of place"></div></div>
+      <div class="sim-own"><svg class="hand" viewBox="0 0 120 84" aria-hidden="true"><g stroke="#15244a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 26h18v40H4z" fill="#c4ab72"/><path d="M22 24c8-7 17-10 27-10h48c14 0 14 18 0 18H70c9 1 10 13 1 14 7 2 7 13-1 14 5 3 3 12-5 12H46c-10 0-17-3-24-8z" fill="#fffdf6"/><path d="M50 32c-6-14 6-26 14-26 8 0 7 9 1 14" fill="#fffdf6"/><path d="M52 46h18M52 60h17" fill="none"/></g></svg><button type="button" class="btn" id="simPhoto">Use my own photo</button><p>See it at your own place. Your photo stays on your device.</p></div>
+      <div class="sim-tip"><p id="simNote" role="status"></p><button type="button" class="plan-back" id="simBack">Back to my answers</button></div>
+      <div class="sim-zoom"><button type="button" data-simzoom="1.25" aria-label="Zoom in">+</button><button type="button" data-simzoom=".8" aria-label="Zoom out">&#8722;</button></div>
+    </div>
+    <div class="sim-bar">
+      <div class="sim-row" id="simPlants" role="group" aria-label="Plant"></div>
+      <div class="sim-set"><span>Plants</span><button type="button" id="simLess" aria-label="Remove a plant">&#8722;</button><b id="simCount"></b><button type="button" id="simMore" aria-label="Add a plant">+</button></div>
+      <div class="sim-set"><span>Height</span><button type="button" id="simSmall" aria-label="Shorter">&#8722;</button><b id="simTall"></b><button type="button" id="simBig" aria-label="Taller">+</button></div>
+      <button type="button" class="btn" id="simSend">Send this with my quote</button>
+    </div>
   </div>
 </section>
 

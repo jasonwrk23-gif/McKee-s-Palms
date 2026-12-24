@@ -282,7 +282,7 @@
   if (!Array.isArray(plan.a) || !(plan.step >= -1 && plan.step <= 4)) plan = { step:-1, a:[] };
   const picked = () => START[plan.a[1]] || START['Be the focal point'];
   function sendPlan(){
-    const pick = picked();
+    const seen = home3d.look(), pick = Object.values(START).find(s => s.look === seen) || picked();
     if (pick.key) toggle(pick.key, true);
     const o = pick.key && selected.get(pick.key); if (o && SIZES.includes(plan.a[2])){ o.size = plan.a[2]; saveList(); renderList(); }
     interest.value = pick.kind;
@@ -291,6 +291,7 @@
     message.value = (rest ? rest + '\n\n' : '') + brief; message.dispatchEvent(new Event('input', { bubbles:true })); goContact();
   }
   function go(step, focus){
+    home3d.leave();
     plan.step = step; store('sessionStorage', 'mckee-plan', plan);
     dots.forEach((d, i) => d.classList.toggle('on', i < step)); light.kick();
     if (step < 0){ home3d.enter(focus); return; }

@@ -70,6 +70,7 @@ precision highp float; in vec2 uv; uniform sampler2D m; out vec4 c; void main(){
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     }
 /*PLANTS3D*/
+/*SIM3D*/
     function view(){ const f = fit(); return { f, r:[Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)], sx:2 * f.w / f.W / model.X * zoom, sy:2 * f.h / f.H / model.Y * zoom }; }
     function project([x, y, z], V){
       z += model.piv; const [a, b, c, d] = V.r, x1 = x * a + z * b, z1 = -x * b + z * a, y2 = y * c - z1 * d, w = model.piv - (y * d + z1 * c);
@@ -131,18 +132,19 @@ precision highp float; in vec2 uv; uniform sampler2D m; out vec4 c; void main(){
     const helpers = () => el('div', { className:'helpers' }, el('p', { textContent:'Rather not plan it yourself?' }),
       btn('', 'Have our AI landscaper do it', () => handoff('Please have your AI landscaper plan my yard.')), btn('', 'Have our team do it for you', () => handoff('Please have your team plan my yard.')));
     const file = el('input', { type:'file', accept:'image/*', hidden:true, id:'homePhoto' });
-    file.addEventListener('change', () => { if (file.files[0]) open(file.files[0]); file.value = ''; });
+    file.addEventListener('change', () => { if (file.files[0]){ sim.hide(); open(file.files[0]); } file.value = ''; });
 
+    document.body.append(file); const pickPhoto = () => file.click();
     function intro(focus, err){
       say([tag(trying ? 'Try it on your place' : 'Start with your place'), trying ? head('Now add', 'your photo.') : head('See your home', 'in 3D.'), el('p', { textContent:(trying ? 'We will stand the plant in it. ' : '') + 'Add a photo of your house, yard or business. We build a 3D model from what the photo shows and nothing else. Your photo stays on your device.' }),
-        ...(err ? [el('p', { className:'plan-err', role:'alert', textContent:err })] : []), file, btn('btn', 'Choose a photo', () => file.click()), trying ? btn('plan-back', 'Back to my answers', () => go(4, true)) : btn('plan-back', 'Skip the photo and answer four questions', () => go(0, true))], focus);
+        ...(err ? [el('p', { className:'plan-err', role:'alert', textContent:err })] : []), btn('btn', 'Choose a photo', pickPhoto), trying ? btn('plan-back', 'Back to the simulator', () => sim.show(trying)) : btn('plan-back', 'Skip the photo and answer four questions', () => go(0, true))], focus);
     }
     function waiting(){
       const tip = el('p', { className:'tip', textContent:TIPS[0] }); let i = 0;
       clearInterval(tipTimer); tipTimer = setInterval(() => { tip.textContent = TIPS[i = (i + 1) % TIPS.length]; }, 6500);
       say([tag('Building your 3D model'), head('Hang on a second while we', 'build your place.'),
         el('p', { textContent:'We take five passes over every photo, so the details come through. It starts with the ground and builds up from there.' }),
-        el('div', { className:'think' }, el('b', { textContent:'While you wait' }), tip, el('p', { id:'spotCount', className:'spots' })), helpers(), btn('plan-back', 'Cancel', () => { const t = trying; clear(); trying = t; intro(true); })], true);
+        el('div', { className:'think' }, el('b', { textContent:'While you wait' }), tip, el('p', { id:'spotCount', className:'spots' })), helpers(), btn('plan-back', trying ? 'Back to the simulator' : 'Cancel', () => { const t = trying; clear(); trying = t; if (t) sim.show(t); else intro(true); })], true);
       number();
     }
     function meter(){
@@ -163,7 +165,7 @@ precision highp float; in vec2 uv; uniform sampler2D m; out vec4 c; void main(){
       Object.entries(PLANTS).forEach(([k, n]) => { const b = btn('', n, () => { trying = k; [...pick.children].forEach(c => c.setAttribute('aria-pressed', c === b)); plantAll(); }); b.setAttribute('aria-pressed', trying === k); pick.append(b); });
       box.classList.add('planted');
       say([tag('Try it on'), head('See how it looks', 'at your place.'), el('p', { textContent:'Tap the ground to add another, and drag to look around. A photo can\u2019t tell us exact sizes, so adjust the plant until it looks right.' }),
-        pick, el('div', { className:'sizer' }, btn('', 'Smaller', size(.85)), btn('', 'Bigger', size(1.18))), el('p', { id:'spotCount', className:'spots' }), btn('btn', 'Send this with my quote', sendPlan), btn('plan-back', 'Back to my answers', () => go(4, true))], focus);
+        pick, el('div', { className:'sizer' }, btn('', 'Smaller', size(.85)), btn('', 'Bigger', size(1.18))), el('p', { id:'spotCount', className:'spots' }), btn('btn', 'Send this with my quote', sendPlan), el('div', { className:'helpers' }, btn('', 'Use a different photo', pickPhoto), btn('', 'Back to the simulator', () => { const t = trying; clear(); sim.show(t); }), btn('', 'Back to my answers', () => go(4, true)))], focus);
       number(); placePins();
     }
 
@@ -209,6 +211,7 @@ precision highp float; in vec2 uv; uniform sampler2D m; out vec4 c; void main(){
     new ResizeObserver(() => { if (photo) { if (model) paintFlat(); kick(); } }).observe(box);
     document.addEventListener('visibilitychange', kick); window.addEventListener('hashchange', () => setTimeout(kick));
     const sec = $('#page-plan'); sec.addEventListener('dragover', e => { e.preventDefault(); }); sec.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f && plan.step < 0) open(f); });
-    return { enter:focus => { if (job) waiting(); else if (model) result(focus); else intro(focus); }, reset:clear, spots:() => pins.length ? where() + (trying && model ? ' (tried in 3D: ' + PLANTS[trying] + ')' : '') : '',
-      tryOn:kind => { trying = kind; tall = HEIGHT[plan.a[2]] || .34; if (job) waiting(); else if (model) tryScreen(true); else intro(true); } };
+    return { enter:focus => { if (job) waiting(); else if (model) result(focus); else intro(focus); }, reset(){ clear(); sim.reset(); }, leave:() => sim.hide(), look:() => sim.on ? sim.kind : model && trying ? trying : sim.spots() ? sim.kind : '',
+      spots:() => sim.on || !pins.length ? sim.spots() : where() + (trying && model ? ' (tried in 3D: ' + PLANTS[trying] + ')' : ''),
+      tryOn:kind => { trying = kind; tall = HEIGHT[plan.a[2]] || .34; if (job) waiting(); else if (model) tryScreen(true); else sim.show(kind); } };
   })();
