@@ -13,3 +13,6 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# Videos are too big to keep in save points
+*.mp4
