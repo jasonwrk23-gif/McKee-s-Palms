@@ -713,3 +713,6 @@ footer{background:#1a2135; border-top:0;}
 @keyframes sheen{from{transform:translateX(-100%);} to{transform:translateX(100%);}}
 @media (prefers-reduced-motion:reduce){ .building .meter i::after{animation:none; content:none;} }
 .plan-ask .think{margin-top:4px;}
+.plan-ask .btn.line{background:transparent; border-color:var(--gold); color:var(--cream);} .plan-ask .btn.line:hover{background:rgba(238,233,216,.12);}
+.pair + dl{margin:26px 0 0;}
+@media (min-width:901px) and (max-height:780px){ .plan-grid{padding-block:22px;} .plan-art canvas,.home-view{height:min(560px,calc(100vh - 150px));} .plan-ask{min-height:0;} .plan-ask h2{font-size:clamp(32px,3.5vw,46px);} .plan-ask p{margin:12px 0 18px;} }

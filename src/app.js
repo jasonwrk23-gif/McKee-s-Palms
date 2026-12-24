@@ -308,8 +308,8 @@
     } else {
       const pick = picked();
       kids = [tag('Your starting point'), head('We\u2019d start with', pick.h), el('p', { textContent:pick.p }),
-        el('dl', {}, ...['Site', 'Job', 'Size', 'Notes'].flatMap((n, i) => (plan.a[i] || '').trim() ? [el('dt', { textContent:n }), el('dd', { textContent:plan.a[i] })] : [])),
-        el('div', { className:'pair' }, btn('btn', 'Send this with my quote', sendPlan), btn('btn', 'Try it on a 3D model', () => home3d.tryOn(pick.look)))];
+        el('div', { className:'pair' }, btn('btn', 'Show me in 3D', () => home3d.tryOn(pick.look)), btn('btn line', 'Send this with my quote', sendPlan)),
+        el('dl', {}, ...['Site', 'Job', 'Size', 'Notes'].flatMap((n, i) => (plan.a[i] || '').trim() ? [el('dt', { textContent:n }), el('dd', { textContent:plan.a[i] })] : []))];
     }
     ask.replaceChildren(...kids, back);
     ask.classList.remove('rise'); void ask.offsetWidth; ask.classList.add('rise');
