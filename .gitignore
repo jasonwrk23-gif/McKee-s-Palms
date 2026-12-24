@@ -1,0 +1,15 @@
+# Passwords and keys: never saved
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets*
+.claude/settings.local.json
+
+# Junk and things that can be rebuilt
+node_modules/
+*.zip
+*.log
+.DS_Store
+Thumbs.db

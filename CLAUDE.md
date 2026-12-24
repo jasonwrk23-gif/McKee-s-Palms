@@ -1,0 +1,20 @@
+# McKee's Palms website
+
+Website for a wholesale palm, bamboo and cycad nursery in La Puente, California.
+
+## Save points (git)
+
+The owner has never used git. Handle every git command for them and explain things in plain English.
+
+- After each change that works, make a new save point (commit) with a short plain-English note. Check that it works first.
+- Never save passwords, API keys or big junk folders like `node_modules`. Check what is about to be saved, and keep `.gitignore` up to date.
+- If they say "undo that", take the project back to the last good save point. Prefer `git revert`, which keeps the history.
+- Check with them before deleting anything, including unsaved changes, files git isn't tracking, and old save points.
+- Don't send the project anywhere online, such as GitHub, unless they ask.
+
+## How the site is built
+
+- Edit the files in `src/`. Don't edit `index.html` by hand: `node build.js` makes it from `src/` (needs `npm i esbuild`).
+- `3d/` turns a visitor's photo into a 3D model on their own device. It loads only when they add a photo, and needs a web server, so it doesn't work when `index.html` is opened as a file.
+- `original.html` is the owner's first version. Keep it.
+- The phone number in `src/app.js` is a placeholder. The email there isn't confirmed.
