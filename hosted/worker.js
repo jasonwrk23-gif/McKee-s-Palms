@@ -1,6 +1,7 @@
 // The part that runs on the server: takes inquiries from the website, says what is in stock,
 // and keeps the Yard Book's records behind a password (YARD_PASSWORD, set in Cloudflare, never in this file).
 const COLS = ['lots', 'jobs', 'tasks', 'know', 'asks'], ALL = [...COLS, 'shots'], WEEKS = 8 * 7 * 864e5;
+const IN_LIST = ['Bismarck palm', 'Mediterranean fan', 'Dragon tree'];
 const enc = new TextEncoder();
 const json = (b, status = 200, h = {}) => new Response(JSON.stringify(b), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...h } });
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -40,6 +41,9 @@ async function inquiry(req, db) {
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'name and email are needed' }, 400);
   if (await tooMany(db, req, 'ask', 6, 30)) return json({ error: 'too many' }, 429);
   const list = text(b.plants, 8000).split('\n').map(l => l.replace(/^[•*·-]\s*/, '').trim().slice(0, 200)).filter(Boolean).slice(0, 100);
+  // Plants that are only in the 3D design (the other three are already in the customer's list)
+  const line = /3D design: .*/.exec(text(b.message, 8000))?.[0] || '';
+  for (const [, n, plant, size] of line.matchAll(/(\d+) × ([^(),]+) \(([^)]*)\)/g)) if (!IN_LIST.includes(plant)) list.push(`${n} × ${plant}, ${size}`);
   const code = text(b.design, 60000), ask = {
     name, email, phone: text(b.phone, 60), want: text(b.interest, 100), buyer: text(b.buyer, 100), list,
     note: text(b.message, 4000), code: /^\[MP1[\s\S]+MP1\]$/.test(code) ? code : '',

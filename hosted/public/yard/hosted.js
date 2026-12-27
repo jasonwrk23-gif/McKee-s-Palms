@@ -6,10 +6,12 @@
   const post = b => call('/api/book', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
   const snap = (id, d) => ({ id, exists: !!d, data: () => d });
   const tell = only => { for (const [c, cb] of subs) if (!only || only.has(c)) cb({ docs: [...docs].filter(([p]) => p.startsWith(c + '/')).map(([p, d]) => snap(p.slice(c.length + 1), d)), metadata: { fromCache: false } }); };
-  let busy = false;
-  const pull = async () => { if (busy || asking) return; busy = true; try { const { docs: L } = await call('/api/book?since=' + rev), hit = new Set(); for (const d of L) { rev = Math.max(rev, d.rev); hit.add(d.path.split('/')[0]); if (d.data) docs.set(d.path, d.data); else docs.delete(d.path); } if (!loaded) { loaded = true; tell(); } else if (hit.size) tell(hit); } catch (e) { if (e?.code !== 'signed_out') console.error(e); } finally { busy = false; } };
+  let busy = false, again = false;
+  const pull = async () => { if (asking) return; if (busy) { again = true; return; } busy = true; try { const { docs: L } = await call('/api/book?since=' + rev), hit = new Set(); for (const d of L) { rev = Math.max(rev, d.rev); hit.add(d.path.split('/')[0]); if (d.data) docs.set(d.path, d.data); else docs.delete(d.path); } if (!loaded) { loaded = true; tell(); } else if (hit.size) tell(hit); } catch (e) { if (e?.code !== 'signed_out') console.error(e); } finally { busy = false; if (again) { again = false; pull(); } } };
+  /* A change made here shows at once, and an older answer still on its way cannot undo it */
+  const mine = (path, d) => { if (path.startsWith('shots/')) return; if (d) docs.set(path, d); else docs.delete(path); };
   const db = {
-    doc: path => ({ set: async data => { await post({ path, op: 'set', data }); pull(); }, update: async data => { await post({ path, op: 'update', data }); pull(); }, delete: async () => { await post({ path, op: 'delete' }); pull(); }, get: async () => snap(path.split('/')[1], (await call('/api/book?path=' + encodeURIComponent(path))).data) }),
+    doc: path => ({ set: async data => { await post({ path, op: 'set', data }); mine(path, data); pull(); }, update: async data => { await post({ path, op: 'update', data }); if (docs.has(path)) mine(path, { ...docs.get(path), ...data }); pull(); }, delete: async () => { await post({ path, op: 'delete' }); mine(path); pull(); }, get: async () => snap(path.split('/')[1], (await call('/api/book?path=' + encodeURIComponent(path))).data) }),
     collection: c => ({ onSnapshot: cb => { subs.push([c, cb]); if (loaded) tell(new Set([c])); } }),
   };
   /* The password page */

@@ -37,3 +37,4 @@ The owner has never used git. Handle every git command for them and explain thin
 - The Yard Book password is a Cloudflare secret called `YARD_PASSWORD` (10 characters or more). Never write it in a file or in chat.
 - Test here with `npx wrangler dev` before each save point. If connected to Cloudflare, every upload to GitHub's `main` updates the real site.
 - The simulator's photo reading and chat helper need Claude, so they fall back to simpler behavior here.
+- Full check: `npm install`, then `npm test` (about 1 to 2 minutes; needs Playwright with Chromium). It runs a private copy of the site, never the real one: 15 made-up customers (carts, 3D designs, questions) and two phones changing stock at once. Run it before each save point that touches `hosted/`.

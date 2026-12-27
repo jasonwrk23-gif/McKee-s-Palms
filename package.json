@@ -1,0 +1,6 @@
+{
+  "name": "mckees-palms",
+  "private": true,
+  "scripts": { "test": "node tests/run.js" },
+  "devDependencies": { "wrangler": "4.177.0" }
+}
