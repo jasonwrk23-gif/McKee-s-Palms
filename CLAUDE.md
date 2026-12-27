@@ -10,7 +10,8 @@ The owner has never used git. Handle every git command for them and explain thin
 - Never save passwords, API keys or big junk folders like `node_modules`. Check what is about to be saved, and keep `.gitignore` up to date.
 - If they say "undo that", take the project back to the last good save point. Prefer `git revert`, which keeps the history.
 - Check with them before deleting anything, including unsaved changes, files git isn't tracking, and old save points.
-- Don't send the project anywhere online, such as GitHub, unless they ask.
+- The backup is on GitHub at `jasonwrk23-gif/McKee-s-Palms`, which is public. Upload each new save point there (`git push origin main`), and never put private or customer details in it. Tags can't be uploaded from a cloud session, so list named versions below.
+- Don't send the project anywhere else online unless they ask.
 
 ## How the site is built
 
@@ -21,8 +22,8 @@ The owner has never used git. Handle every git command for them and explain thin
 
 ## Named versions the owner can come back to
 
-- `public-site-2026-12-27`: exact copy of the owner's live public page (the one with the 3D simulator page) as it was on December 27, 2026. The files are in `saved-versions/public-site-2026-12-27/`. Never edit that folder: copy it somewhere else to work on it.
-- `our-build-2026-12-27`: the version in `src/`, with the sharper plant photos.
+- `public-site-2026-12-27` (save point `83e20e6`): exact copy of the owner's live public page (the one with the 3D simulator page) as it was on December 27, 2026. The files are in `saved-versions/public-site-2026-12-27/`. Never edit that folder: copy it somewhere else to work on it.
+- `our-build-2026-12-27` (save point `e572e72`): the version in `src/`, with the sharper plant photos.
 - If they ask to go back to one, save the current state first, then check with them before replacing the live page.
 
 ## The Yard Book
