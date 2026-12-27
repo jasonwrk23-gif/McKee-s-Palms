@@ -18,3 +18,9 @@ The owner has never used git. Handle every git command for them and explain thin
 - `3d/` turns a visitor's photo into a 3D model on their own device. It loads only when they add a photo, and needs a web server, so it doesn't work when `index.html` is opened as a file.
 - `original.html` is the owner's first version. Keep it.
 - The phone number in `src/app.js` is a placeholder. The email there isn't confirmed.
+
+## Named versions the owner can come back to
+
+- `public-site-2026-12-27`: exact copy of the owner's live public page (the one with the 3D simulator page) as it was on December 27, 2026. The files are in `saved-versions/public-site-2026-12-27/`. Never edit that folder: copy it somewhere else to work on it.
+- `our-build-2026-12-27`: the version in `src/`, with the sharper plant photos.
+- If they ask to go back to one, save the current state first, then check with them before replacing the live page.
