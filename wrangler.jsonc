@@ -1,0 +1,9 @@
+{
+  // Hosting for the website and the Yard Book. Cloudflare reads this file each time the project is updated on GitHub.
+  "name": "mckees-palms",
+  "main": "hosted/worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "hosted/public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "mckees-palms-book" }],
+  "observability": { "enabled": true }
+}

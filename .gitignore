@@ -16,3 +16,5 @@ Thumbs.db
 
 # Videos are too big to keep in save points
 *.mp4
+.wrangler/
+.dev.vars*

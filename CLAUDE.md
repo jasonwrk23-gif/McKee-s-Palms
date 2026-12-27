@@ -30,3 +30,10 @@ The owner has never used git. Handle every git command for them and explain thin
 
 - `yard-book/` holds the program files of "McKee's Yard Book", the owner's private inventory page (artifact `7ce8517a-deb7-4d6f-a1f5-b17b2e431a4d`). Keep it in step with the live page: save it here after every change.
 - Its data (plants, jobs, customers, inquiries) lives in the page's own private database. Never put customer details in git.
+
+## The hosted version (website and Yard Book connected)
+
+- `hosted/` and `wrangler.jsonc` are for Cloudflare: `hosted/public/` is the website, `hosted/public/yard/` is the Yard Book, and `hosted/worker.js` takes inquiries, reports stock and guards the Yard Book. It started from the live site of December 27, 2026, plus the sharper photos.
+- The Yard Book password is a Cloudflare secret called `YARD_PASSWORD` (10 characters or more). Never write it in a file or in chat.
+- Test here with `npx wrangler dev` before each save point. If connected to Cloudflare, every upload to GitHub's `main` updates the real site.
+- The simulator's photo reading and chat helper need Claude, so they fall back to simpler behavior here.
