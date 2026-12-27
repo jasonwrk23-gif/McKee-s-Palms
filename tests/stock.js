@@ -5,7 +5,7 @@ const rnd = n => (seed = (seed * 48271 + 11) % 2147483647) % n, KIND = ['bismarc
 let fails = 0; const ok = (n, v, more = '') => { if (!v) fails++; console.log((v ? 'pass ' : 'FAIL ') + n + (v || !more ? '' : ' -> ' + more)); };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
-  const b = await chromium.launch(), errs = [], phone = async () => { const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); p.setDefaultTimeout(10000); p.on('pageerror', e => errs.push(e.message)); await p.goto(U + '/yard/'); await p.fill('#pw', PASS); await p.click('.door button'); await p.waitForFunction(() => fresh.size === COLS.length); return p; };
+  const b = await chromium.launch(), errs = [], phone = async () => { const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); p.setDefaultTimeout(10000); p.setDefaultNavigationTimeout(45000); /* a freshly started computer opens pages slowly */ p.on('pageerror', e => errs.push(e.message)); await p.goto(U + '/yard/'); await p.fill('#pw', PASS); await p.click('.door button'); await p.waitForFunction(() => fresh.size === COLS.length); return p; };
   const P = [await phone(), await phone()], lots = {}, jobs = {}; let made = 0, wrong = [], n = 0;
   const gone = id => Object.values(jobs).filter(j => j.stage === 'planted').reduce((a, j) => a + (j.items.find(i => i.lot === id)?.n || 0), 0), held = id => Object.values(jobs).filter(j => j.stage !== 'planted').reduce((a, j) => a + (j.items.find(i => i.lot === id)?.n || 0), 0);
   const here = id => Math.max(0, lots[id].qty - gone(id)), free = id => lots[id].ready ? Math.max(0, here(id) - held(id)) : 0;
