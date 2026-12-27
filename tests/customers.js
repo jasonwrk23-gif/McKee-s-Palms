@@ -28,7 +28,7 @@ let fails = 0; const ok = (n, v, more = '') => { if (!v) fails++; console.log((v
 
 async function visit(b, c, i) {
   const ctx = await b.newContext({ viewport: c.phoneSize ? { width: 390, height: 844 } : { width: 1000, height: 700 }, isMobile: !!c.phoneSize, hasTouch: !!c.phoneSize, extraHTTPHeaders: { 'cf-connecting-ip': '10.1.0.' + (i + 1) } });
-  const p = await ctx.newPage(), errors = []; p.setDefaultTimeout(12000); p.setDefaultNavigationTimeout(45000); /* a freshly started computer opens pages slowly */ p.on('pageerror', e => errors.push(e.message.slice(0, 120))); p.on('dialog', d => { errors.push('popup: ' + d.message()); d.dismiss(); });
+  const p = await ctx.newPage(), errors = []; p.setDefaultTimeout(12000); p.setDefaultNavigationTimeout(20000); p.on('pageerror', e => errors.push(e.message.slice(0, 120))); p.on('dialog', d => { errors.push('popup: ' + d.message()); d.dismiss(); });
   c.email = `customer${i + 1}@example.com`; c.made = [];
   try {
     if (c.quiz) { await p.goto(U + '/#plan'); for (const a of c.quiz.slice(0, 3)) await p.getByRole('button', { name: a, exact: true }).click(); await p.fill('#planNote', c.quiz[3]); await p.getByRole('button', { name: 'Show my palm' }).click(); await p.getByRole('button', { name: 'Send this with my quote' }).click(); }
@@ -55,9 +55,10 @@ async function visit(b, c, i) {
 }
 
 (async () => {
-  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), todo = C.map((c, i) => [c, i]);
-  await Promise.all([0, 1, 2, 3].map(async () => { while (todo.length) { const [c, i] = todo.shift(); await visit(b, c, i); } }));
-  const y = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(), yErr = []; y.setDefaultTimeout(12000); y.setDefaultNavigationTimeout(45000); /* a freshly started computer opens pages slowly */ y.on('pageerror', e => yErr.push(e.message)); y.on('dialog', d => { yErr.push('popup'); d.dismiss(); });
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), all = C.map((c, i) => [c, i]), lanes = [all.filter(([c]) => c.design), all.filter(([c]) => !c.design)];
+  // At most two 3D gardens at once: with no graphics card, four at once made pages take 12 seconds to open
+  await Promise.all([0, 0, 1, 1].map(async l => { while (lanes[l].length) { const [c, i] = lanes[l].shift(); await visit(b, c, i); } }));
+  const y = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(), yErr = []; y.setDefaultTimeout(12000); y.setDefaultNavigationTimeout(20000); y.on('pageerror', e => yErr.push(e.message)); y.on('dialog', d => { yErr.push('popup'); d.dismiss(); });
   await y.goto(U + '/yard/'); await y.fill('#pw', PASS); await y.click('.door button'); await y.waitForFunction(() => fresh.size === COLS.length); await y.click('#nav [data-v=asks]');
   const got = await y.evaluate(() => D.asks); ok(`Yard Book has all ${C.length} inquiries, none twice`, got.length === C.length && new Set(got.map(a => a.email)).size === C.length, String(got.length)); ok('the number on the Inquiries button is right', await y.locator('#nA').innerText() === String(C.length));
   for (const c of C) {
