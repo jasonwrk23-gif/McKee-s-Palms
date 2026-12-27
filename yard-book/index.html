@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>McKee’s Yard Book</title>
+<meta name="claude:search" content="A private family app for walking a palm nursery with a phone in bright sun. A plain text list of every plant by row, with big counts to change on the spot, plus things to do, customer jobs with a loading list, website inquiries with a picture of the yard each customer designed, and notes. Black on white, large bold type. Also: family OS, nursery inventory, plant count, field checklist.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="book.css"></head><body>
+<p id="bar" role="status" hidden></p>
+<main>
+<section id="yard">
+ <div class="top"><div class="find"><input id="find" type="search" aria-label="Find a plant or a row" placeholder="Find a plant" autocomplete="off" enterkeyhint="search"><button id="big" aria-label="Change the text size">A<b>A</b></button></div>
+ <div id="jump" role="group" aria-label="Jump to a row"></div></div>
+ <div id="ans" aria-live="polite" hidden></div>
+ <div id="rows"></div><button class="btn" id="newLot">+ Add a plant</button>
+</section>
+<section id="todo" hidden><h1>To do</h1><form id="quick" class="find"><input id="qT" aria-label="Something to do" placeholder="Add something to do" autocomplete="off" enterkeyhint="done"><button class="go">Add</button></form><div id="todos"></div></section>
+<section id="jobs" hidden><h1>Jobs</h1><div class="two"><button class="btn" id="newJob">+ New job</button><button class="btn plain" id="paste" hidden>Paste a message</button></div><div id="jobL"></div></section>
+<section id="asks" hidden><h1>Inquiries</h1><button class="btn" id="newAsk">+ Add an inquiry</button><div id="askL"></div></section>
+<section id="notes" hidden><h1>Notes</h1><button class="btn" id="newKnow">+ Write a note</button><button class="ask" id="prompt"></button><div id="noteL"></div></section>
+</main>
+<nav id="nav" aria-label="Main"><button data-v="yard">Yard</button><button data-v="todo">To do<i id="n"></i></button><button data-v="asks">Inquiries<i id="nA"></i></button><button data-v="jobs">Jobs</button><button data-v="notes">Notes</button></nav>
+<dialog id="sheet" aria-labelledby="sT"><form id="form" novalidate></form></dialog>
+<div id="toast" role="status"><span></span><button id="undo" hidden>Undo</button></div>
+<script src="book.js"></script></body></html>

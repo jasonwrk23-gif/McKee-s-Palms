@@ -24,3 +24,8 @@ The owner has never used git. Handle every git command for them and explain thin
 - `public-site-2026-12-27`: exact copy of the owner's live public page (the one with the 3D simulator page) as it was on December 27, 2026. The files are in `saved-versions/public-site-2026-12-27/`. Never edit that folder: copy it somewhere else to work on it.
 - `our-build-2026-12-27`: the version in `src/`, with the sharper plant photos.
 - If they ask to go back to one, save the current state first, then check with them before replacing the live page.
+
+## The Yard Book
+
+- `yard-book/` holds the program files of "McKee's Yard Book", the owner's private inventory page (artifact `7ce8517a-deb7-4d6f-a1f5-b17b2e431a4d`). Keep it in step with the live page: save it here after every change.
+- Its data (plants, jobs, customers, inquiries) lives in the page's own private database. Never put customer details in git.
